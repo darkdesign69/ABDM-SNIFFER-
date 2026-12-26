@@ -118,13 +118,15 @@ buildConfig {
     buildConfigField(
         "PROJECT_WEBSITE",
         provider {
-            "https://abdownloadmanager.com"
+            System.getenv("GITHUB_REPOSITORY")?.let { "https://github.com/$it" }
+                ?: "https://github.com/darkdesign69"
         }
     )
     buildConfigField(
         "PROJECT_SOURCE_CODE",
         provider {
-            "https://github.com/amir1376/ab-download-manager"
+            System.getenv("GITHUB_REPOSITORY")?.let { "https://github.com/$it" }
+                ?: "https://github.com/darkdesign69"
         }
     )
     buildConfigField(

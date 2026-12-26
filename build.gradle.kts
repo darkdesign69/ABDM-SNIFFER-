@@ -30,7 +30,20 @@ gitVersion {
         }
     }
 }
-version = (gitVersion.getVersion() ?: fallBackVersion).toVersion()
+// highest x.y.z tag printed by "git tag"; the release workflow tags HEAD before building
+fun releaseTag(vararg args: String): String? = runCatching {
+    providers.exec { commandLine("git", "tag", *args) }.standardOutput.asText.get()
+}.getOrNull()
+    ?.lines()
+    ?.map { it.trim().removePrefix("v") }
+    ?.filter { it.matches(Regex("""\d+\.\d+\.\d+""")) }
+    ?.maxByOrNull { it.toVersion() }
+
+version = (System.getenv("APP_VERSION")?.takeIf { it.isNotBlank() }
+    ?: releaseTag("--points-at", "HEAD")
+    ?: releaseTag()
+    ?: gitVersion.getVersion()
+    ?: fallBackVersion).toVersion()
 logger.lifecycle("version: $version")
 
 tasks.dependencyUpdates {

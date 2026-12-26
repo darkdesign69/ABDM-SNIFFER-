@@ -95,25 +95,12 @@ fun AboutPage(
                         .clip(shape)
                         .background(myColors.surface)
                 ) {
-                    Spacer(Modifier.height(mySpacings.largeSpace))
-                    DevelopedWithLove(
+                    Text(
+                        "Created by darkdesign69 · Based on AB Download Manager (Apache 2.0)",
                         Modifier
                             .fillMaxWidth()
                             .wrapContentWidth()
-                    )
-                    Spacer(Modifier.height(mySpacings.mediumSpace))
-                    SocialAndLinks(
-                        Modifier
-                            .fillMaxWidth()
-                            .wrapContentWidth(),
-                        horizontalPadding = 8.dp,
-                    )
-                    Spacer(Modifier.height(mySpacings.mediumSpace))
-                    Spacer(
-                        Modifier
-                            .fillMaxWidth()
-                            .background(myColors.onBackground / 0.05f)
-                            .height(1.dp)
+                            .padding(mySpacings.largeSpace),
                     )
                     MainWebsite(Modifier)
                 }

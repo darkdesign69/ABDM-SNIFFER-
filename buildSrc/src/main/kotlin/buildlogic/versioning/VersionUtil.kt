@@ -26,7 +26,7 @@ fun Project.getAppName(): String {
 }
 
 fun Project.getPrettifiedAppName(): String {
-    return "AB Download Manager"
+    return "ABDM Sniffer"
 }
 
 fun Project.getAppDataDirName(): String {

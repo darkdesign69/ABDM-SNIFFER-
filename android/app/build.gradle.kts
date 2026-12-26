@@ -50,7 +50,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            resValue("string", "app_short_name", "AB DM - Debug")
+            resValue("string", "app_short_name", "ABDM Sniffer Debug")
         }
     }
     buildFeatures {
